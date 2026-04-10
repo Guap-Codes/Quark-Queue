@@ -1,0 +1,29 @@
+[package]
+name = "qq-client"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+qq-types = { path = "../qq-types" }
+qq-protocol = { path = "../qq-protocol" }
+tokio = { workspace = true, features = ["io-util", "net", "time", "sync", "rt"] }
+tokio-util = { version = "0.7", features = ["codec"] }
+tracing.workspace = true
+thiserror.workspace = true
+serde.workspace = true
+bytes = "1.11"
+parking_lot = "0.12"
+metrics = "0.24"
+async-trait = "0.1"
+futures = "0.3"
+deadpool = "0.13"
+url = "2.5.8"
+hex = "0.4"
+
+
+[dev-dependencies]
+tokio-test = "0.4"
+tokio = { workspace = true, features = ["macros", "rt-multi-thread"] }
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }

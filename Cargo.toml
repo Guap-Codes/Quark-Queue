@@ -1,0 +1,30 @@
+[workspace]
+resolver = "2"
+members = [
+  "crates/qq-protocol",
+  "crates/qq-types",
+  "crates/qq-client",
+  "crates/qq-broker",
+  "crates/qq-cli",
+  "examples/quantum-restaurant",
+  "examples/particle-decay-demo",
+]
+default-members = ["crates/qq-broker"]
+
+[workspace.package]
+version     = "0.1.0"
+edition     = "2024"
+authors     = ["Guap-Codes"]
+license     = "MIT OR Apache-2.0"
+repository  = "https://github.com/guap-codes/quark-queue"
+rust-version = "1.75.0"
+
+[workspace.dependencies]
+tokio        = { version = "1.49", features = ["full"] }
+serde        = { version = "1", features = ["derive"] }
+thiserror    = "2.0"
+tracing      = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+anyhow      = "1"
+proptest = "1.9"
+

@@ -1,0 +1,36 @@
+[package]
+name = "qq-cli"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "qqctl"
+path = "src/main.rs"
+
+[dependencies]
+qq-types = { path = "../qq-types" }
+qq-client = { path = "../qq-client" }
+clap = { version = "4.5", features = ["derive", "env", "cargo"] }
+tokio = { workspace = true, features = ["full"] }
+thiserror.workspace = true
+serde.workspace = true
+serde_json = "1.0"
+reqwest = { version = "0.13", features = ["json", "rustls", "query"] }
+anyhow.workspace = true
+tracing.workspace = true
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+colored = "3.0"
+comfy-table = "7.2"
+crossterm = "0.29"
+clap_complete = "4.6"
+dialoguer = "0.12"
+shellexpand = "3.1.2"
+yaml_serde = "0.10.4"
+dirs = "6.0"
+toml = "0.9"
+bytes = "1.11.1"
+
+[dev-dependencies]
+tempfile = "3.24"

@@ -1,0 +1,26 @@
+version: '3.8'
+
+services:
+  quark-queue:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.broker
+    container_name: quark-queue
+    ports:
+      - "5672:5672"   # AMQP
+      - "8080:8080"   # Management API
+    volumes:
+      - ./config/broker.toml:/etc/quark-queue/broker.toml:ro
+      - broker-data:/var/lib/quark-queue/data   # persistent storage for RocksDB
+    environment:
+      - RUST_LOG=info
+    restart: unless-stopped
+    networks:
+      - quark-net
+
+volumes:
+  broker-data:
+
+networks:
+  quark-net:
+    driver: bridge

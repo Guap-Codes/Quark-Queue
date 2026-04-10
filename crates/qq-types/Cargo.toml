@@ -1,0 +1,16 @@
+[package]
+name    = "qq-types"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+thiserror.workspace = true
+serde.workspace     = true
+uuid = { version = "1.19", features = ["serde", "v4"] }
+chrono = { version = "0.4", features = ["serde"] }
+bytes = { version = "1.11", features = ["serde"] }
+
+[dev-dependencies]
+proptest = "1.9"
